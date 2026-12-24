@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25104b">
+  <meta name="description" content="Karmentide creates playful, practical tools for game developers. Meet AniFace, lightweight real-time lipsync for Unity characters.">
+  <title>Karmentide — Tools with a little more character</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#211238; --muted:#6f6382; --purple:#6d35d4; --deep:#25104b;
+      --pink:#f34fbd; --lime:#b8f34b; --paper:#fffaff; --line:#eadff5;
+      --shadow:0 18px 45px rgba(40,14,77,.11);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,250,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,245,.8)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Outfit,sans-serif;font-size:1.35rem;font-weight:900;letter-spacing:-.04em}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#7d3be0,#f34fbd);display:grid;place-items:center;box-shadow:0 6px 15px #7d3be044;transform:rotate(-5deg);border:2px solid var(--ink)}
+    .brand-mark span{font-size:23px;filter:drop-shadow(1px 2px 0 #211238)}
+    .brand-word{background:linear-gradient(90deg,#5823b5,#e33aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;align-items:center;gap:30px;font-weight:800;font-size:.95rem;color:#59486f}
+    .nav-links a:hover{color:var(--purple)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:900;box-shadow:4px 4px 0 var(--ink);transition:transform .18s,box-shadow .18s}
+    .nav-cta{background:var(--lime);font-size:.9rem}
+    .nav-cta:hover,.button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#27104e 0%,#5420a0 52%,#c72caa 100%);color:white}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;left:-220px;top:-270px}
+    .hero:after{width:720px;height:720px;right:-360px;bottom:-530px}
+    .hero-grid{min-height:580px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:10px;position:relative;z-index:1;padding:55px 0 64px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff55;background:#ffffff12;padding:7px 13px;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #b8f34b25}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:900 clamp(3rem,6vw,5.35rem)/.99 Outfit,sans-serif;letter-spacing:-.065em;margin:23px 0 20px;max-width:650px}
+    h1 .pop{color:var(--lime);text-shadow:3px 3px 0 #211238}
+    .hero-copy{font-size:1.14rem;color:#f0e6ff;max-width:510px;margin-bottom:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+    .button.primary{background:var(--lime);color:var(--ink)}
+    .button.ghost{background:#ffffff12;color:white;border-color:#ffffffb0;box-shadow:4px 4px 0 #16072d}
+    .hero-art{position:relative;margin-right:-55px}
+    .hero-art img{display:block;width:100%;border-radius:28px;filter:drop-shadow(0 24px 28px #16072d55);mix-blend-mode:normal}
+    .hero-sticker{position:absolute;left:4%;bottom:4%;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:15px;padding:10px 15px;font-weight:1000;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--ink)}
+    .section{padding:94px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 44px}
+    .kicker{color:var(--purple);font-size:.78rem;font-weight:1000;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+    h2{font:900 clamp(2.25rem,4vw,3.55rem)/1.04 Outfit,sans-serif;letter-spacing:-.055em;margin-bottom:15px}
+    .section-head p{font-size:1.08rem;color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:1fr .9fr;gap:54px;align-items:center}
+    .about-copy h2{max-width:550px}
+    .about-copy p{color:var(--muted);font-size:1.08rem}
+    .about-note{margin-top:25px;padding:18px 20px;border-left:5px solid var(--pink);background:#fff;border-radius:0 16px 16px 0;box-shadow:var(--shadow);font-weight:800}
+    .about-art{min-height:310px;border-radius:28px;background:linear-gradient(145deg,#f2e6ff,#ffe5f5);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+    .about-art:before{content:"";position:absolute;width:250px;height:250px;border:2px dashed #9d6be0;border-radius:50%}
+    .blob{font-size:7rem;position:relative;filter:drop-shadow(5px 7px 0 #21123825);transform:rotate(-9deg)}
+    .float-tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 13px;font-weight:1000;box-shadow:3px 3px 0 var(--ink)}
+    .float-tag.one{top:28px;left:25px;transform:rotate(-7deg)}
+    .float-tag.two{right:22px;bottom:30px;transform:rotate(5deg);background:var(--lime)}
+    .product{background:#f4edff;position:relative;overflow:hidden}
+    .product:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8b60ce24 1.3px,transparent 1.3px);background-size:22px 22px;opacity:.7}
+    .product .wrap{position:relative}
+    .product-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:35px}
+    .product-top .section-head{text-align:left;margin:0;max-width:680px}
+    .product-pill{white-space:nowrap;background:var(--lime);border:2px solid var(--ink);padding:9px 15px;border-radius:999px;font-weight:1000;box-shadow:3px 3px 0 var(--ink);transform:rotate(2deg)}
+    .product-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-bottom:38px}
+    .product-panel{background:var(--deep);color:white;border-radius:24px;padding:32px;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);position:relative;overflow:hidden}
+    .product-panel:after{content:"AniFace";position:absolute;right:-10px;bottom:-40px;font:900 5.8rem Outfit,sans-serif;color:#ffffff0b;letter-spacing:-.08em}
+    .product-panel h3{font:900 2rem Outfit,sans-serif;margin-bottom:10px}
+    .product-panel p{color:#e0d3f4;margin:0;max-width:560px}
+    .stat-panel{background:white;border:2px solid var(--ink);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:center;box-shadow:7px 7px 0 var(--ink)}
+    .stat{font:900 3rem/.95 Outfit,sans-serif;letter-spacing:-.06em;color:var(--purple)}
+    .stat-panel strong{font-size:1.05rem;margin:7px 0 3px}
+    .stat-panel small{color:var(--muted);font-weight:700}
+    .feature-group{margin-top:38px}
+    .group-title{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+    .group-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--pink);border:2px solid var(--ink);border-radius:14px;font-size:1.35rem;box-shadow:3px 3px 0 var(--ink)}
+    .group-title h3{font:900 1.45rem Outfit,sans-serif;margin:0;letter-spacing:-.03em}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{background:white;border:1.5px solid #dfd0ef;border-radius:17px;padding:19px 20px;min-height:125px;transition:transform .2s,box-shadow .2s}
+    .feature:hover{transform:translateY(-4px);box-shadow:0 10px 24px #42216b14}
+    .feature h4{font:900 1.02rem Outfit,sans-serif;margin:0 0 6px}
+    .feature p{font-size:.93rem;line-height:1.48;color:var(--muted);margin:0}
+    .contact{background:linear-gradient(120deg,#2a1052,#6523a9 65%,#a52ca9);color:white;text-align:center;padding:80px 0}
+    .contact h2{max-width:720px;margin:0 auto 15px}
+    .contact p{color:#e6d7fb;font-size:1.08rem;margin-bottom:27px}
+    .contact .button{background:var(--lime);color:var(--ink)}
+    footer{background:#1a0b32;color:#c9b9df;padding:25px 0}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.9rem}
+    .footer-brand{font:900 1.1rem Outfit,sans-serif;color:white}
+    .footer-links{display:flex;gap:20px;font-weight:800}
+    .footer-links a:hover{color:var(--lime)}
+    @media(max-width:850px){
+      .hero-grid{grid-template-columns:1fr;gap:25px;padding-top:62px}
+      .hero-art{margin:0}
+      .hero-art img{max-height:430px;object-fit:cover;object-position:center}
+      .about,.product-intro{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .product-top{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 30px,1160px)}
+      .nav-inner{height:68px}
+      .nav-links{gap:14px;font-size:.83rem}
+      .nav-links a:nth-child(2){display:none}
+      .nav-cta{padding:8px 12px;font-size:.8rem}
+      .brand{font-size:1.15rem}
+      .brand-mark{width:34px;height:34px}
+      .hero-grid{min-height:auto;padding:52px 0 45px}
+      h1{font-size:3.25rem}
+      .hero-copy{font-size:1rem}
+      .section{padding:70px 0}
+      .feature-grid{grid-template-columns:1fr}
+      .feature{min-height:0}
+      .product-panel,.stat-panel{padding:24px}
+      .about{gap:30px}
+      .about-art{min-height:260px}
+      .footer-inner{justify-content:center;text-align:center;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Karmentide home">
+        <span class="brand-mark"><span>🧪</span></span><span class="brand-word">KARMENTIDE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#aniface">AniFace</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#aniface">Explore AniFace <span>↗</span></a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><i></i> Indie tools · Big personality</span>
+          <h1>Tools with a little more <span class="pop">character.</span></h1>
+          <p class="hero-copy">We make playful, practical tools that help game developers bring their worlds to life — without getting in the way of the fun.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#aniface">Meet AniFace <span>→</span></a>
+            <a class="button ghost" href="#about">Get to know us</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/karmentide-hero.png" alt="Cartoon potion bottle with bright green goo against a purple and pink fantasy backdrop">
+          <div class="hero-sticker">MADE FOR MAKERS ✦</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="about-copy">
+          <div class="kicker">A little about us</div>
+          <h2>Small team energy. Big ideas.</h2>
+          <p>Karmentide is an independent tools and asset label focused on making game development feel a little more magical. We build approachable, thoughtfully designed tools that solve real production problems — with personality in every detail.</p>
+          <p>Our goal is simple: spend less time wrestling with your workflow and more time making something worth playing.</p>
+          <div class="about-note">Useful tools. Clear workflows. A little bit of weird.</div>
+        </div>
+        <div class="about-art" aria-label="Playful potion illustration">
+          <span class="float-tag one">CREATIVE TOOLS</span>
+          <div class="blob">🧪</div>
+          <span class="float-tag two">BUILT FOR GAMES ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product" id="aniface">
+      <div class="wrap">
+        <div class="product-top">
+          <div class="section-head">
+            <div class="kicker">Our first release</div>
+            <h2>Meet <span style="color:#7138d5">AniFace.</span></h2>
+            <p>A lightweight, real-time lipsync plugin that gives your characters a voice — whether they're chatting live, delivering recorded dialogue, or reacting to audio from your own systems.</p>
+          </div>
+          <div class="product-pill">FIRST UP FROM KARMENTIDE ✦</div>
+        </div>
+
+        <div class="product-intro">
+          <div class="product-panel">
+            <h3>Let your characters do the talking.</h3>
+            <p>From live microphones to cutscene dialogue, AniFace turns audio into expressive character animation. It runs locally on the CPU, keeps the setup flexible, and gives you tools to shape the result.</p>
+          </div>
+          <div class="stat-panel">
+            <div class="stat">~420 KB</div>
+            <strong>Tiny model. Real-time results.</strong>
+            <small>Runs on-device, on the CPU. No cloud, no API keys, no per-use fees.</small>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <div class="group-title"><span class="group-icon">🎙️</span><h3>Audio in, character alive</h3></div>
+          <div class="feature-grid">
+            <article class="feature"><h4>Live Microphone</h4><p>Your character speaks as you talk.</p></article>
+            <article class="feature"><h4>Recorded Dialogue</h4><p>Drop in an audio clip and press Play.</p></article>
+            <article class="feature"><h4>TTS and Voice Chat Ready</h4><p>Feed in audio from your own source with one call.</p></article>
+            <article class="feature"><h4>Runs On Device</h4><p>No cloud, no API keys, no per-use fees.</p></article>
+            <article class="feature"><h4>Lightweight</h4><p>A model of about 420 KB that runs on the CPU.</p></article>
+            <article class="feature"><h4>Natural Transitions</h4><p>Neighbouring sounds blend smoothly, and lips still close on P, B and M.</p></article>
+            <article class="feature"><h4>Script Alignment</h4><p>Paste the dialogue for tighter timing on recorded lines.</p></article>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <div class="group-title"><span class="group-icon">🙂</span><h3>Your character</h3></div>
+          <div class="feature-grid">
+            <article class="feature"><h4>Auto Rig Setup</h4><p>Detects ARKit, VRChat-style visemes, vowel shapes or a single mouth-open shape.</p></article>
+            <article class="feature"><h4>Blendshapes and Bones</h4><p>Drive lips, teeth, tongue and jaw together.</p></article>
+            <article class="feature"><h4>Visual Pose Editor</h4><p>Click any of the 15 visemes to see it on your character.</p></article>
+            <article class="feature"><h4>Fast Posing</h4><p>Search blendshapes, type exact bone angles and copy poses between visemes.</p></article>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <div class="group-title"><span class="group-icon">✨</span><h3>Life and expression</h3></div>
+          <div class="feature-grid">
+            <article class="feature"><h4>Blinking</h4><p>Add natural blinks with one component.</p></article>
+            <article class="feature"><h4>Eye Darts</h4><p>Eyes glance around, return to their target and settle while speaking.</p></article>
+            <article class="feature"><h4>Head Motion</h4><p>Looks toward a target, with gentle turns while talking.</p></article>
+            <article class="feature"><h4>Emotion Controls</h4><p>Choose neutral, happy, sad, angry or surprised.</p></article>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <div class="group-title"><span class="group-icon">🎬</span><h3>Production tools</h3></div>
+          <div class="feature-grid">
+            <article class="feature"><h4>Timeline Support</h4><p>Place lip sync alongside your cutscenes.</p></article>
+            <article class="feature"><h4>Editable Visemes</h4><p>Drag and resize blocks to fine-tune timing.</p></article>
+            <article class="feature"><h4>Animation Baking</h4><p>Export to a standard Unity AnimationClip.</p></article>
+            <article class="feature"><h4>Batch Processing</h4><p>Bake many dialogue clips at once.</p></article>
+            <article class="feature"><h4>Learns From Your Edits</h4><p>Improve results using your own corrected tracks.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="kicker" style="color:#c9ff69">Say hello</div>
+        <h2>Have a question, idea, or a character that needs to talk?</h2>
+        <p>We'd love to hear what you're building.</p>
+        <a class="button" href="mailto:krossfire40@gmail.com">krossfire40@gmail.com <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><span class="footer-brand">KARMENTIDE</span><br>© 2025 Karmentide Assets. All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:krossfire40@gmail.com">Email</a>
+        <a href="https://youtube.com/@Karmentide" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
